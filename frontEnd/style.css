@@ -322,7 +322,8 @@ dialog form {
     flex-direction: column;
 }
 
-#nameModal h2 {
+#nameModal h2,
+#renameModal h2 {
     margin: 0 0 4px;
     font-size: 22px;
     font-weight: 900;
@@ -334,13 +335,15 @@ dialog form {
     color: var(--text-muted);
 }
 
-#nameModal label {
+#nameModal label,
+#renameModal label {
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 6px;
 }
 
-#dialogNameInput {
+#dialogNameInput,
+#renameInput {
     width: 100%;
     height: 42px;
     padding: 0 12px;
@@ -353,12 +356,18 @@ dialog form {
     font-size: 14px;
 }
 
-#dialogNameInput::placeholder {
+#dialogNameInput::placeholder,
+#renameInput::placeholder {
     color: var(--text-muted);
 }
 
-#nameModal .ctaButton {
+#nameModal .ctaButton,
+#renameModal .ctaButton {
     margin-bottom: 4px;
+}
+
+#renameModal #deleteButton {
+    color: var(--pink);
 }
 
 #confirmDialog p {

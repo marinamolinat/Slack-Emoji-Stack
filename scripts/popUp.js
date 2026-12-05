@@ -229,3 +229,36 @@ document.getElementById("addButton").addEventListener("click", async () => {
 
 
 });
+
+// rename a stack
+document.getElementById("editButton").addEventListener("click", function() {
+    document.getElementById("renameInput").value = document.getElementById("title").textContent;
+    document.getElementById("renameModal").showModal();
+});
+
+document.getElementById("renameButton").addEventListener("click", async function() {
+    const oldName = document.getElementById("title").textContent;
+    const newName = document.getElementById("renameInput").value.trim();
+
+    // only rename if the new name isnt empty
+    if (!newName) {
+        alert("Please enter a name for your stack.");
+        return;
+    }
+
+    const data = await chrome.storage.local.get("stacks");
+    const stacks = data.stacks || {};
+
+    // and doesnt already exist
+    if (stacks[newName]) {
+        alert("A stack with that name already exists !");
+        return;
+    }
+
+    stacks[newName] = stacks[oldName];
+    delete stacks[oldName];
+    await chrome.storage.local.set({ stacks });
+
+    document.getElementById("renameModal").close();
+    showStackDetail(newName, stacks[newName]);  // re renders with the new name
+});
