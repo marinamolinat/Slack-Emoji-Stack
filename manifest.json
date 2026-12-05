@@ -18,6 +18,14 @@
   ], 
 
 
+  "icons": {
+    "16": "frontEnd/icons/icon16.png",
+    "32": "frontEnd/icons/icon32.png",
+    "48": "frontEnd/icons/icon48.png",
+    "128": "frontEnd/icons/icon128.png"
+  },
+
+
   "web_accessible_resources": [
   {
     "resources": ["index.html", "index.js"],

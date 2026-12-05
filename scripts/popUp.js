@@ -1,9 +1,14 @@
 
 
 //prompts the  create modal 
-document.getElementById("newStackButton").addEventListener("click", function() {
+document.getElementById("newStackButton").addEventListener("click", async function() {
 
- document.getElementById("nameModal").showModal();
+    const emojis = await getSelectedEmojis();
+    const count = emojis ? Object.keys(emojis).length : 0;
+    document.getElementById("selectedCount").textContent =
+        count + " emoji" + (count === 1 ? "" : "s") + " selected in Slack";
+
+    document.getElementById("nameModal").showModal();
 
 }); 
 
@@ -54,6 +59,8 @@ document.getElementById("createButton").addEventListener("click", async function
 
         await chrome.storage.local.set({ stacks: stacks });
         console.log("saved :)) ", stacks);
+        document.getElementById("dialogNameInput").value = "";
+        document.getElementById("nameModal").close();
         displayStacks();
 
     } else {
@@ -69,18 +76,43 @@ function displayStacks() {
        chrome.storage.local.get("stacks", function (data) {
            const stacks = data.stacks || {};
            const list = document.getElementById("stacksContainer");
- 
-           list.innerHTML = ""; // clears whats there 
- 
-           for (const name in stacks) {
+           const emptyState = document.getElementById("emptyState");
+
+           list.innerHTML = ""; // clears whats there
+
+           const names = Object.keys(stacks);
+
+           // show the empty state when there are no stacks
+           if (names.length === 0) {
+               list.style.display = "none";
+               emptyState.style.display = "";
+               return;
+           }
+
+           list.style.display = "";
+           emptyState.style.display = "none";
+
+           for (const name of names) {
+               const emojis = stacks[name];
+               const count = Object.keys(emojis).length;
+
                const div = document.createElement("div");
                div.className = "stackItem";
 
-               div.textContent = name;
-               const imgUrl = stacks[name][Object.keys(stacks[name])[0]]; // sets the background image to the first emoji in the stack
-               div.style.backgroundImage =  `linear-gradient(to top, #4A154B, transparent 55%), url(${imgUrl})`;
+               const imgUrl = emojis[Object.keys(emojis)[0]]; // sets the background image to the first emoji in the stack
+               div.style.backgroundImage = `linear-gradient(to top, #4A154B, transparent 55%), url(${imgUrl})`;
+
+               const nameEl = document.createElement("div");
+               nameEl.className = "stackName";
+               nameEl.textContent = name;
+
+               const countEl = document.createElement("div");
+               countEl.className = "stackCount";
+               countEl.textContent = count + " emoji" + (count === 1 ? "" : "s");
+
+               div.append(nameEl, countEl);
                list.appendChild(div);
-               div.addEventListener("click", () => showStackDetail(name, stacks[name])); // functionality for clicking
+               div.addEventListener("click", () => showStackDetail(name, emojis)); // functionality for clicking
            }
        });
    }
@@ -89,10 +121,9 @@ function displayStacks() {
 // add fucntionality after clicking a stack
  function showStackDetail(name, emojis) {
 
-       document.getElementById("stacksContainer").style.display = "none"; 
+       document.getElementById("homeView").style.display = "none";
        document.getElementById("stackDetail").style.display = "";
        document.getElementById("title").textContent = name;
-       document.getElementById("newStackButton").style.display = "none"; 
 
 
         // back button functionality
