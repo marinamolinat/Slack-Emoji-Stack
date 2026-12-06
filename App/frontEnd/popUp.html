@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+
+    <!-- connections for fonts. Specifically Lato /-->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">   
+
+    <link rel="stylesheet" href="style.css">
+
+    <title>Emoji Stacks</title>
+</head>
+<body>
+
+    <!-- home view: grid of stacks -->
+    <div id="homeView">
+        <div id="top">
+            <h1 id="homeTitle">Emoji Stacks</h1>
+            <div id="brandDots">
+                <span class="dot" style="background-color: #36C5F0;"></span>
+                <span class="dot" style="background-color: #2EB67D;"></span>
+                <span class="dot" style="background-color: #ECB22E;"></span>
+                <span class="dot" style="background-color: #E01E5A;"></span>
+            </div>
+        </div>
+
+        <div id="stacksContainer"></div>
+
+        <!-- shown when there are no stacks -->
+        <div id="emptyState" style="display: none;">
+            <img src="images/cat1.jpg" alt="!" id="emptyStateImage">
+            <h2>No stacks yet !</h2>
+            <ol>
+                <li>Highlight some emojis in Slack</li>
+                <li>Open this popup</li>
+                <li>Press New stack</li>
+            </ol>
+        </div>
+
+        <button id="newStackButton" type="button" class="ctaButton">+ New stack</button>
+    </div>
+
+
+    <!-- detail view: emojis inside one stack -->
+    <div id="stackDetail" style="display: none;">
+        <div id="detailTop">
+            <button id="backButton" type="button" class="iconButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M15 8a.5.5 0 0 0-.5-.5H2.707l3.147-3.146a.5.5 0 1 0-.708-.708l-4 4a.5.5 0 0 0 0 .708l4 4a.5.5 0 0 0 .708-.708L2.707 8.5H14.5A.5.5 0 0 0 15 8"/>
+                </svg>
+            </button>
+
+            <h1 id="title"></h1>
+
+            <button id="editButton" type="button" class="iconButton">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168l10-10zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207 11.207 2.5zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293l6.5-6.5zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325z"/>
+                </svg>
+            </button>
+        </div>
+
+        <div id="emojiCard">
+            <div id="emojiContainer"></div>
+        </div>
+
+       
+        <button id="addButton" type="button" class="ctaButton">+ Add selected emojis</button>
+        
+
+    </div>
+
+
+
+   <!-- modal for creating a new stack -->
+    <dialog id="nameModal" closedby="any">
+       <form method="dialog">
+           <h2>New stack</h2>
+           <p id="selectedCount"></p>
+
+           <label for="dialogNameInput">Stack name</label>
+           <input type="text" id="dialogNameInput" placeholder="e.g. Goofy cats" required>
+
+           <button id="createButton" type="submit" class="ctaButton">Create stack</button>
+           <button id="cancelModalButton" value="cancel" class="textButton" formnovalidate>Cancel</button>
+       </form>
+   </dialog>
+
+
+   <!-- modal for editing a stack -->
+    <dialog id="renameModal" closedby="any">
+       <form method="dialog">
+           <h2>Edit stack</h2>
+            <p>Pro tip: You can delete emojis by right clicking on them ;)</p>
+
+    
+           <input type="text" id="renameInput" required>
+
+           <button id="renameButton" type="submit" class="ctaButton">Rename</button>
+           <button id="deleteButton" type="button" class="textButton">Delete stack</button>
+         
+       </form>
+   </dialog>
+
+
+    <!-- modal to confirm deletion of the stack  -->
+    <dialog id="confirmDialog">
+       <form method="dialog">
+           <p>
+            Are you sure you want to delete this entire Stack?
+            If you want to delete a specific emoji, right click on it instead.
+           </p>
+           <div id="confirmButtons">
+               <button class="textButton" value="no">Cancel</button>
+               <button class="ctaButton" value="yes">Yes</button>
+           </div>
+       </form>
+   </dialog>
+
+    <script src="../scripts/popUp.js"></script>
+    
+</body>
+</html>
