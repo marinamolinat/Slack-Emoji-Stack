@@ -7,7 +7,6 @@
     "default_popup": "frontEnd/popUp.html"
   },
   "permissions": ["storage"],
-  "host_permissions": ["https://*.slack.com/*"],
    "content_scripts": [
     {
       "matches": ["https://app.slack.com/*"],
