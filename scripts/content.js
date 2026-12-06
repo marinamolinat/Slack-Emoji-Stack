@@ -184,6 +184,7 @@ document.head.appendChild(pickerStyle);
 let pickerOpen = false;
 let pickerStacks = {};     // cached stacks from storage
 let activeStack = null;
+let pickerFirstInsert = false; // whether the typed ":" still needs to be replaced
 
 // is the element a text field we can insert into?
 function isTextField(el) {
@@ -196,6 +197,7 @@ function openPicker(editor) {
     picker.style.top = Math.max(8, rect.top - 290) + "px"; // panel sits above the input
     document.body.appendChild(picker);
     pickerOpen = true;
+    pickerFirstInsert = true;
 
     chrome.storage.local.get("stacks", (data) => {
         pickerStacks = data.stacks || {};
@@ -248,16 +250,20 @@ function renderPicker() {
     }
 }
 
-// replaces the ":" the user typed with the real emoji code
+// replaces the ":" the user typed with the real emoji code.
+// stays open so the user can spam click emojis; only the first pick
+// needs to swallow the ":" that opened the picker.
 function insertPicked(name) {
     const code = name.startsWith(":") ? name : ":" + name + ":";
 
-    const sel = window.getSelection();
-    if (sel && sel.modify) {
-        sel.modify("extend", "backward", "character"); // select the ":"
+    if (pickerFirstInsert) {
+        const sel = window.getSelection();
+        if (sel && sel.modify) {
+            sel.modify("extend", "backward", "character"); // select the ":"
+        }
+        pickerFirstInsert = false;
     }
     document.execCommand("insertText", false, code);
-    closePicker();
 }
 
 // keep the caret in the editor while clicking inside the picker
