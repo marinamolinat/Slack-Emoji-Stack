@@ -28,7 +28,7 @@
 
   "web_accessible_resources": [
   {
-    "resources": ["index.html", "index.js"],
+    "resources": ["index.html", "index.js", "frontEnd/images/cat1.jpg"],
     "matches": ["<all_urls>"]
   }
  

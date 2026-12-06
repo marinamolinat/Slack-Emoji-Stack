@@ -90,6 +90,15 @@ picker.id = "esPicker";
 picker.innerHTML = `
     <div id="esStacks"></div>
     <div id="esEmojis"></div>
+    <div id="esEmpty" style="display: none;">
+        <img src="${chrome.runtime.getURL("frontEnd/images/cat1.jpg")}" alt="!" id="esEmptyImage">
+        <h2>No stacks yet !</h2>
+        <ol>
+            <li>Highlight some emojis in Slack</li>
+            <li>Open the extension popup</li>
+            <li>Press New stack</li>
+        </ol>
+    </div>
 `;
 
 const pickerStyle = document.createElement("style");
@@ -102,7 +111,7 @@ pickerStyle.textContent = `
         height: 280px;
         border-radius: 16px;
         overflow: hidden;
-        background-color: #4A154B;
+        background-color:rgb(74, 21, 75);
         box-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
         font-family: "Lato", "Helvetica Neue", Helvetica, sans-serif;
     }
@@ -178,6 +187,36 @@ pickerStyle.textContent = `
         height: 100%;
         object-fit: contain;
     }
+
+    #esEmpty {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 12px;
+        color: white;
+    }
+
+    #esEmpty img {
+        width: 80px;
+        height: 80px;
+        border-radius: 10px;
+    }
+
+    #esEmpty h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 900;
+    }
+
+    #esEmpty ol {
+        margin: 0;
+        padding-left: 22px;
+        font-size: 12px;
+        line-height: 1.8;
+    }
 `;
 document.head.appendChild(pickerStyle);
 
@@ -214,6 +253,19 @@ function closePicker() {
 function renderPicker() {
     const stacksEl = picker.querySelector("#esStacks");
     const emojisEl = picker.querySelector("#esEmojis");
+    const emptyEl = picker.querySelector("#esEmpty");
+
+    // show the empty state when there are no stacks
+    if (Object.keys(pickerStacks).length === 0) {
+        stacksEl.style.display = "none";
+        emojisEl.style.display = "none";
+        emptyEl.style.display = "";
+        return;
+    }
+
+    stacksEl.style.display = "";
+    emojisEl.style.display = "";
+    emptyEl.style.display = "none";
 
     // sidebar: one button per stack
     stacksEl.innerHTML = "";
