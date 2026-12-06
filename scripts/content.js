@@ -159,6 +159,10 @@ pickerStyle.textContent = `
         background-color: rgba(255, 255, 255, 0.15);
     }
 
+    .es-stack.focused {
+        background-color: #E01E5A;
+    }
+
     #esEmojis {
         flex: 1;
         overflow-y: auto;
@@ -178,7 +182,8 @@ pickerStyle.textContent = `
         cursor: pointer;
     }
 
-    .es-emoji:hover {
+    .es-emoji:hover,
+    .es-emoji.focused {
         background-color: #E01E5A;
     }
 
@@ -224,6 +229,9 @@ let pickerOpen = false;
 let pickerStacks = {};     // cached stacks from storage
 let activeStack = null;
 let pickerFirstInsert = false; // whether the typed ":" still needs to be replaced
+let focusRegion = "emoji"; // "stack" or "emoji": which column the arrow keys move in
+let focusIndex = 0;        // index of the highlighted item in that region
+const GRID_COLS = 4;       // matches the emoji grid's column count
 
 // is the element a text field we can insert into?
 function isTextField(el) {
@@ -237,6 +245,8 @@ function openPicker(editor) {
     document.body.appendChild(picker);
     pickerOpen = true;
     pickerFirstInsert = true;
+    focusRegion = "emoji";
+    focusIndex = 0;
 
     chrome.storage.local.get("stacks", (data) => {
         pickerStacks = data.stacks || {};
@@ -269,10 +279,12 @@ function renderPicker() {
 
     // sidebar: one button per stack
     stacksEl.innerHTML = "";
+    let i = 0;
     for (const name in pickerStacks) {
         const btn = document.createElement("button");
         btn.className = "es-stack" + (name === activeStack ? " active" : "");
         btn.dataset.name = name;
+        btn.dataset.index = i++;
 
         const firstEmoji = pickerStacks[name][Object.keys(pickerStacks[name])[0]];
         const img = document.createElement("img");
@@ -287,10 +299,12 @@ function renderPicker() {
 
     // emoji grid for the active stack
     emojisEl.innerHTML = "";
+    let j = 0;
     for (const [name, url] of Object.entries(pickerStacks[activeStack] || {})) {
         const btn = document.createElement("button");
         btn.className = "es-emoji";
         btn.dataset.name = name;
+        btn.dataset.index = j++;
         btn.title = name;
 
         const img = document.createElement("img");
@@ -300,6 +314,73 @@ function renderPicker() {
         btn.appendChild(img);
         emojisEl.appendChild(btn);
     }
+
+    applyFocus();
+}
+
+// marks the arrow-key highlighted item and keeps it scrolled into view
+function applyFocus() {
+    picker.querySelectorAll(".focused").forEach(el => el.classList.remove("focused"));
+
+    const items = picker.querySelectorAll(focusRegion === "stack" ? ".es-stack" : ".es-emoji");
+    const el = items[focusIndex];
+    if (el) {
+        el.classList.add("focused");
+        el.scrollIntoView({ block: "nearest" });
+    }
+}
+
+// arrow-key traversal: Left from the grid's first column jumps into the
+// stack sidebar, Right jumps back; Up/Down move inside whichever region
+// is focused
+function moveFocus(key) {
+    const stackNames = Object.keys(pickerStacks);
+    if (!stackNames.length) return;
+
+    const emojiCount = Object.keys(pickerStacks[activeStack] || {}).length;
+
+    if (focusRegion === "stack") {
+        if (key === "ArrowRight") {
+            focusRegion = "emoji";
+            focusIndex = 0;
+        } else if (key === "ArrowUp") {
+            focusIndex = Math.max(0, focusIndex - 1);
+            activeStack = stackNames[focusIndex];
+        } else if (key === "ArrowDown") {
+            focusIndex = Math.min(stackNames.length - 1, focusIndex + 1);
+            activeStack = stackNames[focusIndex];
+        }
+    } else {
+        if (key === "ArrowLeft") {
+            if (focusIndex % GRID_COLS === 0) {
+                focusRegion = "stack";
+                focusIndex = Math.max(0, stackNames.indexOf(activeStack));
+            } else {
+                focusIndex--;
+            }
+        } else if (key === "ArrowRight" && focusIndex < emojiCount - 1) {
+            focusIndex++;
+        } else if (key === "ArrowUp" && focusIndex >= GRID_COLS) {
+            focusIndex -= GRID_COLS;
+        } else if (key === "ArrowDown" && focusIndex + GRID_COLS < emojiCount) {
+            focusIndex += GRID_COLS;
+        }
+    }
+
+    renderPicker();
+}
+
+// Enter: pick the highlighted emoji, or step into the grid from the sidebar
+function activateFocus() {
+    if (focusRegion === "stack") {
+        focusRegion = "emoji";
+        focusIndex = 0;
+        renderPicker();
+        return;
+    }
+
+    const name = Object.keys(pickerStacks[activeStack] || {})[focusIndex];
+    if (name) insertPicked(name);
 }
 
 // replaces the ":" the user typed with the real emoji code.
@@ -325,11 +406,16 @@ picker.addEventListener("click", (e) => {
     const stackBtn = e.target.closest(".es-stack");
     if (stackBtn) {
         activeStack = stackBtn.dataset.name;
+        focusRegion = "stack";
+        focusIndex = Number(stackBtn.dataset.index);
         renderPicker();
         return;
     }
     const emojiBtn = e.target.closest(".es-emoji");
     if (emojiBtn) {
+        focusRegion = "emoji";
+        focusIndex = Number(emojiBtn.dataset.index);
+        applyFocus();
         insertPicked(emojiBtn.dataset.name);
     }
 });
@@ -338,9 +424,33 @@ document.addEventListener("mousedown", (e) => {
     if (pickerOpen && !picker.contains(e.target)) closePicker();
 });
 
+// capture phase so we intercept before Slack's editor handlers (which would
+// otherwise see Enter and send the message, or arrows and move the caret)
 document.addEventListener("keydown", (e) => {
     if (!pickerOpen) {
         if (e.key === ":" && isTextField(e.target)) openPicker(e.target);
+        return;
+    }
+
+    // while the picker is open, these keys belong to it
+    if (e.key.startsWith("Arrow")) {
+        e.preventDefault();
+        e.stopPropagation();
+        moveFocus(e.key);
+        return;
+    }
+
+    if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        activateFocus();
+        return;
+    }
+
+    if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        closePicker();
         return;
     }
 
@@ -349,4 +459,4 @@ document.addEventListener("keydown", (e) => {
     if (e.key !== "Shift" && e.key !== "Control" && e.key !== "Alt" && e.key !== "Meta") {
         closePicker();
     }
-});
+}, true);

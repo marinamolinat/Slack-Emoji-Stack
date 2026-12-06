@@ -31,7 +31,8 @@ async function getSelectedEmojis() {
 
 
 //create new stacks
-document.getElementById("createButton").addEventListener("click", async function() {
+document.getElementById("createButton").addEventListener("click", async function(e) {
+    e.preventDefault(); // stop the form's dialog submit from closing it before validation runs
 
     const name = document.getElementById("dialogNameInput").value.trim();
 
@@ -236,7 +237,9 @@ document.getElementById("editButton").addEventListener("click", function() {
     document.getElementById("renameModal").showModal();
 });
 
-document.getElementById("renameButton").addEventListener("click", async function() {
+document.getElementById("renameButton").addEventListener("click", async function(e) {
+    e.preventDefault(); // stop the form's dialog submit from closing it before validation runs
+
     const oldName = document.getElementById("title").textContent;
     const newName = document.getElementById("renameInput").value.trim();
 
