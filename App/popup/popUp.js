@@ -16,12 +16,13 @@ document.getElementById("newStackButton").addEventListener("click", async functi
 // fucntion to get the highlted / selected emojis using the content script
 async function getSelectedEmojis() {
 
-    // calls the Chrome API to get current active Slack tab
-    const tabs = await chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*"  });
+    // calls the Chrome API to get current active tab
+    const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tabs.length) return null;
 
     try {
         // sends message to content script to request the selected emojis
+        // fails if the tab isn't app.slack.com, since the content script only runs there
         return await chrome.tabs.sendMessage(tabs[0].id, { type: "GetSelectedEmojis" });
     } catch (e) {
         console.log(e.message);
@@ -146,11 +147,15 @@ function displayStacks() {
            // functioanlity when emoji is clicked
            div.addEventListener("click", async () => {
 
-            const tabs = await chrome.tabs.query({ active: true, currentWindow: true, url: "*://*.slack.com/*" });
+            const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
             if (!tabs.length) return;
 
-            // sends message to content script so it can insert the emojis
-            chrome.tabs.sendMessage(tabs[0].id, { type: "InsertEmoji", text: emojiName }); 
+            try {
+                // sends message to content script so it can insert the emojis
+                await chrome.tabs.sendMessage(tabs[0].id, { type: "InsertEmoji", text: emojiName });
+            } catch (e) {
+                // tab isn't app.slack.com, so the content script isn't there
+            }
        
 
             

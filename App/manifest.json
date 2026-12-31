@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "Save and access groups of emojis (called stacks) on Slack!",
   "action": {
-    "default_popup": "frontEnd/popUp.html"
+    "default_popup": "popup/popUp.html"
   },
   "permissions": ["storage"],
    "content_scripts": [
@@ -18,16 +18,16 @@
 
 
   "icons": {
-    "16": "frontEnd/icons/icon16.png",
-    "32": "frontEnd/icons/icon32.png",
-    "48": "frontEnd/icons/icon48.png",
-    "128": "frontEnd/icons/icon128.png"
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   },
 
 
   "web_accessible_resources": [
   {
-    "resources": ["frontEnd/images/cat1.jpg"],
+    "resources": ["assets/cat1.jpg"],
        "matches": ["https://app.slack.com/*"]
   }
  

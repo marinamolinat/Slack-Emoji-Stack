@@ -21,7 +21,7 @@ Other technologies: Chrome extension API and Bootstrap for design
 
 
 # Set up instructions
-Download the entire repo and store it in a folder. Then, using Chrome, head to chrome://extensions/ and then click on load unpacked, and select the folder. For more info on how to install a chrome extension, check this tutorial: https://www.youtube.com/watch?v=FpNi3fvPzmY
+Download the entire repo and store it in a folder. Then, using Chrome, head to chrome://extensions/, click on load unpacked, and select the `App` folder (the one containing `manifest.json`). For more info on how to install a chrome extension, check this tutorial: https://www.youtube.com/watch?v=FpNi3fvPzmY
 
 
 # Road map

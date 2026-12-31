@@ -91,7 +91,7 @@ picker.innerHTML = `
     <div id="esStacks"></div>
     <div id="esEmojis"></div>
     <div id="esEmpty" style="display: none;">
-        <img src="${chrome.runtime.getURL("frontEnd/images/cat1.jpg")}" alt="!" id="esEmptyImage">
+        <img src="${chrome.runtime.getURL("assets/cat1.jpg")}" alt="!" id="esEmptyImage">
         <h2>No stacks yet !</h2>
         <ol>
             <li>Highlight some emojis in Slack</li>
