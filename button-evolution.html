@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>button: then vs now</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 32px;
+    background: #ececf0;
+    font-family: "Lato", sans-serif;
+    color: #2B1230;
+}
+
+h1 { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.sub { margin: 0 0 28px; color: #7B7280; font-size: 14px; }
+
+.row { display: flex; gap: 24px; flex-wrap: wrap; }
+
+.panel { width: 300px; }
+.panel h2 { font-size: 14px; font-weight: 900; margin: 0 0 4px; }
+.panel .meta { font-size: 12px; color: #7B7280; margin: 0 0 12px; }
+.panel pre {
+    margin: 14px 0 0;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-x: auto;
+    color: #555;
+}
+
+/* ============ v0: unstyled (4c50a8f - 06c6713) ============ */
+
+.page-v0 {
+    width: 250px;
+    min-height: 160px;
+    padding: 8px;
+    background: #fff;
+    color: #000;
+    font-family: "Times New Roman", serif;
+}
+
+.page-v0 h3 { font-size: 24px; margin: 0 0 12px; font-weight: bold; }
+
+/* (browser-default look recreated) */
+.input-v0 {
+    width: 150px;
+    height: 20px;
+    border: 1px solid #767676;
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
+    padding: 1px 2px;
+}
+
+.btn-v0 {
+    background: #ebebeb;
+    color: #000;
+    border: 1px solid #767676;
+    border-radius: 2px;
+    padding: 1px 7px;
+    font-family: "Times New Roman", serif;
+    font-size: 13px;
+    cursor: default;
+}
+
+/* ============ v1: first styled era (98b62d3 - e641dbb) ============ */
+
+.dialog-v1 {
+    width: 250px;
+    padding: 20px;
+    background-color: #4A154B;
+    color: white;
+    border-radius: 7px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-family: "Lato", sans-serif;
+}
+
+.dialog-v1 form { display: flex; flex-direction: column; gap: 10px; }
+
+.input-v1 {
+    background-color: #ffffff;
+    color: black;
+    border: 1px solid #E01E5A;
+    width: 100%;
+    height: 30px;
+    font-family: inherit;
+}
+
+.createButton-v1 {
+    background-color: #E01E5A;
+    color: white;
+    width: 100%;
+    border: none;
+    padding: 3px 0;
+    font-size: 16px;
+    height: 30px;
+    min-height: 0;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ============ v2: myButtons era (e65a4ab - e641dbb) ============ */
+
+.detail-v2 {
+    width: 250px;
+    padding: 20px;
+    background-color: #4A154B;
+    border-radius: 7px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-family: "Lato", sans-serif;
+}
+
+.buttonBar-v2 {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.myButtons-v2 {
+    background-color: #E01E5A;
+    color: white;
+    border: none;
+    font-size: 14px;
+    height: 30px;
+    min-height: 0;
+    padding: 0 10px;
+    font-family: inherit;
+    cursor: pointer;
+    flex: 1;
+}
+
+.pill-v2 {
+    background-color: #E01E5A;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    display: block;
+    margin: 14px auto 0;
+}
+
+/* ============ v3: ctaButton introduced (8eb5757) ============ */
+
+.dialog-v3 {
+    width: 250px;
+    padding: 22px;
+    background-color: #fff;
+    color: #2B1230;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    font-family: "Lato", sans-serif;
+}
+
+.dialog-v3 h3 { margin: 0 0 16px; font-size: 22px; font-weight: 900; }
+.dialog-v3 form { display: flex; flex-direction: column; }
+
+.input-v3 {
+    width: 100%;
+    height: 42px;
+    padding: 0 12px;
+    margin-bottom: 14px;
+    background-color: #ffffff;
+    color: #2B1230;
+    border: 2px solid #4A154B;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.cta-v3 {
+    background-color: #E01E5A;
+    color: white;
+    border: none;
+    border-radius: 999px;
+    width: 100%;
+    padding: 13px 0;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.textButton-v3 {
+    background: none;
+    border: none;
+    color: #4A154B;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 0;
+    width: 100%;
+    text-align: center;
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 10px;
+}
+
+/* ============ v4: current working file ============ */
+
+.cta-now {
+    background-color: #E01E5A;
+    color: #4A154B;
+    border: none;
+    border-radius: 7px;
+    width: 100%;
+    padding: 13px 0;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.12s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+</style>
+</head>
+<body>
+
+<h1>the button, then vs now</h1>
+<p class="sub">Every look the "create stack" button had, reconstructed from git history. <code>.ctaButton</code> didn't exist until <code>8eb5757 "Large UI changes"</code> (Dec 5).</p>
+
+<div class="row">
+
+    <div class="panel">
+        <h2>v0 · Unstyled era</h2>
+        <p class="meta">4c50a8f – 06c6713 · White page, default browser button, no CSS.</p>
+        <div class="page-v0">
+            <h3>Slack Emoji Stacks!</h3>
+            <input class="input-v0" type="text" placeholder="Enter Stack Name">
+            <button class="btn-v0" type="button">Create New Stack!</button>
+        </div>
+        <pre>&lt;button id="createButton"&gt;
+  Create New Stack!
+&lt;/button&gt;
+
+/* no button CSS at all —
+   default browser chrome */</pre>
+    </div>
+
+    <div class="panel">
+        <h2>v1 · First styled era</h2>
+        <p class="meta">98b62d3 "Improved the UI" · Purple modal, flat pink bar, square corners.</p>
+        <div class="dialog-v1">
+            <form>
+                <input class="input-v1" type="text" placeholder="Stack name">
+                <button class="createButton-v1" type="button">Create Stack</button>
+            </form>
+        </div>
+        <pre>#createButton {
+  background-color: #E01E5A;
+  color: white;
+  width: 100%;
+  border: none;
+  padding: 3px 0;
+  font-size: 16px;
+  height: 30px;
+  min-height: 0;
+}
+/* dialog: purple #4A154B, radius 7px */</pre>
+    </div>
+
+    <div class="panel">
+        <h2>v2 · Flat pink everywhere</h2>
+        <p class="meta">e65a4ab – e641dbb · Same flat 30px pink bars for all action buttons.</p>
+        <div class="detail-v2">
+            <div class="buttonBar-v2">
+                <button class="myButtons-v2" type="button">&larr;</button>
+                <button class="myButtons-v2" type="button">Add emojis</button>
+                <button class="myButtons-v2" type="button">Delete</button>
+            </div>
+            <button class="pill-v2" type="button">+ New stack</button>
+        </div>
+        <pre>.myButtons {
+  background-color: #E01E5A;
+  color: white;
+  border: none;
+  font-size: 16px;
+  height: 30px;
+  min-height: 0;
+}
+/* + #newStackButton: pink pill,
+     only 50% width, centered */</pre>
+    </div>
+
+    <div class="panel">
+        <h2>v3 · .ctaButton introduced</h2>
+        <p class="meta">8eb5757 "Large UI changes" · White card modal, pink pill.</p>
+        <div class="dialog-v3">
+            <form>
+                <h3>New stack</h3>
+                <input class="input-v3" type="text" placeholder="e.g. Goofy cats">
+                <button class="cta-v3" type="button">Create stack</button>
+                <button class="textButton-v3" type="button">Cancel</button>
+            </form>
+        </div>
+        <pre>.ctaButton {
+  background-color: var(--pink);
+  color: white;
+  border: none;
+  border-radius: 999px;
+  width: 100%;
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+/* dialog: white card, radius 20px */</pre>
+    </div>
+
+    <div class="panel">
+        <h2>v4 · Now (your edits)</h2>
+        <p class="meta">Working file · Purple text on pink, 7px corners, drop shadow.</p>
+        <div class="dialog-v3">
+            <form>
+                <h3>New stack</h3>
+                <input class="input-v3" type="text" placeholder="e.g. Goofy cats">
+                <button class="cta-now" type="button">Create stack</button>
+                <button class="textButton-v3" type="button">Cancel</button>
+            </form>
+        </div>
+        <pre>.ctaButton {
+  background-color: var(--red);
+  color: var(--purple);
+  border: none;
+  border-radius: 7px;
+  width: 100%;
+  padding: 13px 0;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}</pre>
+    </div>
+
+</div>
+
+</body>
+</html>

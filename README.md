@@ -32,8 +32,8 @@ Download the entire repo and store it in a folder. Then, using Chrome, head to c
 - [x] user can delete emojis from stacks
 - [x] user can delete stacks
 - [ ] popup automatically popups up with keyboard command
-- [ ] user can export stacks
-- [ ] user can import stacks
+- [x] user can export stacks
+- [x] user can import stacks
 
 
 # Demo

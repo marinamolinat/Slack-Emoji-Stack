@@ -1,10 +1,9 @@
-- [ ] Message that alerts user if they are running out odf troagae
-- [ ] Way to import and export stacks
+
+- [x] Way to import and export stacks
 - [X] The pop up 
-- [ ] Properly review the code> jjiijijij
-- [ ] make Ui within the two popups more consitent
+- [x] make Ui within the two popups more consitent
 - [x] add the ability to use arrows for the pop up so u dont have to use 
-- [ ] Fix where the : popup appears
+- [x] Fix where the : popup appears
 - [ ] Think about replacing slacks default emojis with the one i have? 
 What i have rn may be good enough for v1
 

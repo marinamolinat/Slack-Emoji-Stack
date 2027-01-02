@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>hover playground</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+    --purple: #4A154B;
+    --pink: #E01E5A;
+    --text-dark: #2B1230;
+    --text-muted: #7B7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 32px;
+    background: #ececf0;
+    font-family: "Lato", sans-serif;
+    color: var(--text-dark);
+}
+
+h1 { margin: 0 0 4px; font-size: 24px; font-weight: 900; }
+.sub { margin: 0 0 28px; color: var(--text-muted); font-size: 14px; }
+h2 { font-size: 16px; font-weight: 900; margin: 32px 0 14px; }
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.opt .card {
+    border-radius: 16px;
+    padding: 26px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 92px;
+}
+
+.card.purple { background-color: var(--purple); }
+.card.white { background-color: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
+
+.opt h3 { margin: 10px 0 6px; font-size: 14px; font-weight: 900; }
+.opt pre {
+    margin: 0;
+    padding: 10px 12px;
+    background: #fff;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-x: auto;
+    color: #555;
+}
+
+/* ---------- base styles copied from style.css ---------- */
+
+.ctaButton {
+    background-color: var(--pink);
+    color: white;
+    border: none;
+    border-radius: 999px;
+    width: 100%;
+    padding: 13px 0;
+    font-size: 15px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.textButton {
+    background: none;
+    border: none;
+    color: var(--purple);
+    font-size: 15px;
+    font-weight: 700;
+    padding: 8px 0;
+    width: 100%;
+    text-align: center;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.textButton.pink { color: var(--pink); }
+
+/* ---------- ctaButton options ---------- */
+
+/* 1 darken */
+.opt-1 .ctaButton { transition: background-color 0.15s ease; }
+.opt-1 .ctaButton:hover { background-color: #C01850; }
+
+/* 2 lift */
+.opt-2 .ctaButton { transition: all 0.15s ease; }
+.opt-2 .ctaButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4);
+}
+
+/* 3 press in */
+.opt-3 .ctaButton { transition: all 0.12s ease; }
+.opt-3 .ctaButton:hover {
+    transform: scale(0.96);
+    background-color: #D11855;
+}
+
+/* 4 pink ring */
+.opt-4 .ctaButton { transition: box-shadow 0.15s ease; }
+.opt-4 .ctaButton:hover { box-shadow: 0 0 0 4px rgba(224, 30, 90, 0.35); }
+
+/* 5 shadow only */
+.opt-5 .ctaButton { transition: box-shadow 0.15s ease; }
+.opt-5 .ctaButton:hover { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45); }
+
+/* 6 white inset border */
+.opt-6 .ctaButton { transition: box-shadow 0.15s ease; }
+.opt-6 .ctaButton:hover { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.55); }
+
+/* ---------- textButton options ---------- */
+
+/* 7 gray pill */
+.opt-7 .textButton { border-radius: 10px; transition: background-color 0.15s ease; }
+.opt-7 .textButton:hover { background-color: rgba(0, 0, 0, 0.05); }
+
+/* 8 sliding underline */
+.opt-8 .textButton { position: relative; }
+.opt-8 .textButton::after {
+    content: "";
+    position: absolute;
+    left: 25%; right: 25%; bottom: 3px;
+    height: 2px;
+    background-color: currentColor;
+    border-radius: 2px;
+    transform: scaleX(0);
+    transition: transform 0.18s ease;
+}
+.opt-8 .textButton:hover::after { transform: scaleX(1); }
+
+/* 9 ghost outline (uses each button's own color) */
+.opt-9 .textButton { border-radius: 10px; transition: box-shadow 0.15s ease; }
+.opt-9 .textButton:hover { box-shadow: inset 0 0 0 1.5px currentColor; }
+
+/* 10 tinted pill (uses each button's own color at low opacity) */
+.opt-10 .textButton { border-radius: 10px; transition: background-color 0.15s ease; }
+.opt-10 .textButton:hover { background-color: rgba(74, 21, 75, 0.08); }
+.opt-10 .textButton.pink:hover { background-color: rgba(224, 30, 90, 0.08); }
+</style>
+</head>
+<body>
+
+<h1>hover playground</h1>
+<p class="sub">Hover each button, then tell me which number(s) you want. Nothing here touches the extension.</p>
+
+<h2>pink button (ctaButton) — shown on the purple background it lives on</h2>
+<div class="grid">
+
+    <div class="opt opt-1">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>1 · Darken</h3>
+        <pre>.ctaButton {
+  transition: background-color 0.15s ease;
+}
+.ctaButton:hover {
+  background-color: #C01850;
+}</pre>
+    </div>
+
+    <div class="opt opt-2">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>2 · Lift</h3>
+        <pre>.ctaButton {
+  transition: all 0.15s ease;
+}
+.ctaButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.4);
+}</pre>
+    </div>
+
+    <div class="opt opt-3">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>3 · Press in</h3>
+        <pre>.ctaButton {
+  transition: all 0.12s ease;
+}
+.ctaButton:hover {
+  transform: scale(0.96);
+  background-color: #D11855;
+}</pre>
+    </div>
+
+    <div class="opt opt-4">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>4 · Pink ring</h3>
+        <pre>.ctaButton {
+  transition: box-shadow 0.15s ease;
+}
+.ctaButton:hover {
+  box-shadow: 0 0 0 4px rgba(224,30,90,0.35);
+}</pre>
+    </div>
+
+    <div class="opt opt-5">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>5 · Shadow only</h3>
+        <pre>.ctaButton {
+  transition: box-shadow 0.15s ease;
+}
+.ctaButton:hover {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.45);
+}</pre>
+    </div>
+
+    <div class="opt opt-6">
+        <div class="card purple"><button class="ctaButton">Rename</button></div>
+        <h3>6 · Inner white border</h3>
+        <pre>.ctaButton {
+  transition: box-shadow 0.15s ease;
+}
+.ctaButton:hover {
+  box-shadow: inset 0 0 0 2px
+    rgba(255,255,255,0.55);
+}</pre>
+    </div>
+
+</div>
+
+<h2>text button (textButton) — shown on the white dialog background it lives on</h2>
+<div class="grid">
+
+    <div class="opt opt-7">
+        <div class="card white"><button class="textButton">Export stack</button></div>
+        <h3>7 · Gray pill</h3>
+        <pre>.textButton {
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+.textButton:hover {
+  background-color: rgba(0,0,0,0.05);
+}</pre>
+    </div>
+
+    <div class="opt opt-8">
+        <div class="card white"><button class="textButton">Export stack</button></div>
+        <h3>8 · Sliding underline</h3>
+        <pre>.textButton {
+  position: relative;
+}
+.textButton::after {
+  content: "";
+  position: absolute;
+  left: 25%; right: 25%; bottom: 3px;
+  height: 2px;
+  background-color: currentColor;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transition: transform 0.18s ease;
+}
+.textButton:hover::after {
+  transform: scaleX(1);
+}</pre>
+    </div>
+
+    <div class="opt opt-9">
+        <div class="card white"><button class="textButton">Export stack</button></div>
+        <h3>9 · Ghost outline</h3>
+        <pre>.textButton {
+  border-radius: 10px;
+  transition: box-shadow 0.15s ease;
+}
+.textButton:hover {
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}</pre>
+    </div>
+
+    <div class="opt opt-10">
+        <div class="card white"><button class="textButton pink">Delete stack</button></div>
+        <h3>10 · Tinted pill (matches each button's color)</h3>
+        <pre>.textButton {
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+.textButton:hover {
+  background-color: rgba(74,21,75,0.08);
+}
+#renameModal #deleteButton:hover {
+  background-color: rgba(224,30,90,0.08);
+}</pre>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -85,7 +85,15 @@
            <input type="text" id="dialogNameInput" placeholder="e.g. Goofy cats" required>
 
            <button id="createButton" type="submit" class="ctaButton">Create stack</button>
-           <button id="cancelModalButton" value="cancel" class="textButton" formnovalidate>Cancel</button>
+           <div id="importRow">
+               <button id="importButton" type="button" class="textButton">Import stack</button>
+               <span id="importHint">
+                   ?
+                   <span id="importTooltip">
+                       Recreates a stack from JSON on your clipboard. Type a name above to rename it.
+                   </span>
+               </span>
+           </div>
        </form>
    </dialog>
 
@@ -94,12 +102,21 @@
     <dialog id="renameModal" closedby="any">
        <form method="dialog">
            <h2>Edit stack</h2>
-            <p>Pro tip: You can delete emojis by right clicking on them ;)</p>
+            <p id="editTip">Pro tip: You can delete emojis by right clicking on them ;)</p>
 
     
            <input type="text" id="renameInput" required>
 
            <button id="renameButton" type="submit" class="ctaButton">Rename</button>
+           <div id="exportRow">
+               <button id="exportButton" type="button" class="textButton">Export stack</button>
+               <span id="exportHint">
+                   ?
+                   <span id="exportTooltip">
+                       Copies this stack as JSON to your clipboard. Import it back via New stack &gt; Import stack.
+                   </span>
+               </span>
+           </div>
            <button id="deleteButton" type="button" class="textButton">Delete stack</button>
          
        </form>

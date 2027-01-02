@@ -72,6 +72,70 @@ document.getElementById("createButton").addEventListener("click", async function
 });
 
 
+// import a stack from the clipboard (the format "Export stack" copies)
+document.getElementById("importButton").addEventListener("click", async function() {
+    let text;
+    try {
+        text = await navigator.clipboard.readText();
+    } catch (e) {
+        alert("Couldn't read your clipboard. Copy an exported stack first.");
+        return;
+    }
+
+    let data;
+    try {
+        data = JSON.parse(text);
+    } catch (e) {
+        alert("Your clipboard doesn't contain a valid exported stack.");
+        return;
+    }
+
+    let name = document.getElementById("dialogNameInput").value.trim();
+    let emojis = null;
+
+    if (isEmojiMap(data)) {
+        // bare {emojiName: url} map -- take the name from the input field
+        emojis = data;
+    } else if (data && typeof data === "object" && !Array.isArray(data)) {
+        // exported shape {stackName: {emojiName: url}} -- use its name unless one was typed
+        const keys = Object.keys(data);
+        if (keys.length === 1 && isEmojiMap(data[keys[0]])) {
+            if (!name) name = keys[0];
+            emojis = data[keys[0]];
+        }
+    }
+
+    if (!emojis) {
+        alert("Your clipboard doesn't contain a valid exported stack.");
+        return;
+    }
+    if (!name) {
+        alert("Type a name for the imported stack first.");
+        return;
+    }
+
+    const stored = await chrome.storage.local.get("stacks");
+    const stacks = stored.stacks || {};
+
+    if (stacks[name]) {
+        alert("A stack with that name already exists !");
+        return;
+    }
+
+    stacks[name] = emojis;
+    await chrome.storage.local.set({ stacks });
+    document.getElementById("dialogNameInput").value = "";
+    document.getElementById("nameModal").close();
+    displayStacks();
+});
+
+// is this a {emojiName: url} shaped object?
+function isEmojiMap(obj) {
+    return obj && typeof obj === "object" && !Array.isArray(obj) &&
+        Object.keys(obj).length > 0 &&
+        Object.values(obj).every(v => typeof v === "string");
+}
+
 // display stacks in the popup
 displayStacks();
 function displayStacks() {
@@ -234,6 +298,24 @@ document.getElementById("addButton").addEventListener("click", async () => {
 
 
 
+});
+
+// export a stack to the clipboard as json
+document.getElementById("exportButton").addEventListener("click", async function() {
+    const name = document.getElementById("title").textContent;
+
+    const data = await chrome.storage.local.get("stacks");
+    const stacks = data.stacks || {};
+    const stack = stacks[name];
+    if (!stack) return;
+
+    try {
+        await navigator.clipboard.writeText(JSON.stringify({ [name]: stack }, null, 2));
+        this.textContent = "Copied!";
+        setTimeout(() => { this.textContent = "Export stack"; }, 1500);
+    } catch (e) {
+        alert("Couldn't copy the stack to your clipboard.");
+    }
 });
 
 // rename a stack

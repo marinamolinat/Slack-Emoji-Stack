@@ -3,6 +3,7 @@
     --pink: #E01E5A;
     --blue: #36C5F0;
     --green: #2EB67D;
+    --red: #E01E5A;
     --yellow: #ECB22E;
     --card-bg: #FFFFFF;
     --tile-bg: #F4F4F6;
@@ -36,22 +37,33 @@ button {
     cursor: pointer;
 }
 
+button:focus {
+    outline: none;
+}
+
 /* ---------- shared ---------- */
 
 .ctaButton {
-    background-color: var(--pink);
+    background-color: var(--red);
     color: white;
-    border: none;
-    border-radius: 999px;
+    border: none; 
+
+ 
+    border-radius: 13px;
     width: 100%;
     padding: 13px 0;
     font-size: 15px;
     font-weight: 700;
+    transition: all 0.12s ease;
+
 }
 
 .ctaButton:hover {
-    filter: brightness(1.1);
+    transform: scale(1.005); 
+     
+    
 }
+
 
 .textButton {
     background: none;
@@ -61,6 +73,13 @@ button {
     font-weight: 700;
     padding: 8px 0;
     width: 100%;
+    text-align: center;
+    border-radius: 10px;
+    transition: background-color 0.15s ease;
+}
+
+.textButton:hover {
+    background-color: rgba(74, 21, 75, 0.08);
 }
 
 .iconButton {
@@ -77,6 +96,7 @@ button {
 }
 
 .iconButton:hover {
+
     background-color: rgba(255, 255, 255, 0.25);
 }
 
@@ -129,6 +149,7 @@ button {
 }
 
 .stackItem {
+    
     aspect-ratio: 1;
     border: none;
     border-radius: 10px;
@@ -141,6 +162,11 @@ button {
     background-repeat: no-repeat;
     background-position: center;
     cursor: pointer;
+}
+
+.stackItem:hover {
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
 }
 
 .stackName {
@@ -329,7 +355,8 @@ dialog form {
     font-weight: 900;
 }
 
-#selectedCount {
+#selectedCount,
+#editTip {
     margin: 0 0 16px;
     font-size: 14px;
     color: var(--text-muted);
@@ -366,8 +393,69 @@ dialog form {
     margin-bottom: 4px;
 }
 
+#exportRow,
+#importRow {
+    position: relative;
+}
+
+#exportHint,
+#importHint {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--text-muted);
+    border-radius: 50%;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: help;
+}
+
+#exportTooltip,
+#importTooltip {
+    display: none;
+    position: absolute;
+    bottom: 135%;
+    right: -10px;
+    width: 200px;
+    padding: 10px 12px;
+    background-color: var(--purple);
+    color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 1.5;
+    z-index: 10;
+}
+
+#exportTooltip::after,
+#importTooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    right: 15px;
+    border: 6px solid transparent;
+    border-top-color: var(--purple);
+}
+
+#exportHint:hover #exportTooltip,
+#importHint:hover #importTooltip {
+    display: block;
+}
+
 #renameModal #deleteButton {
     color: var(--pink);
+}
+
+#renameModal #deleteButton:hover {
+    background-color: rgba(224, 30, 90, 0.08);
 }
 
 #confirmDialog p {
